@@ -7,7 +7,7 @@ const spoonCount = document.getElementById('spoon-count');
 let recoveryLock = false;
 let timerLock = 0;
 
-//display spoonTotal in Total Spoons section    
+//display spoonTotal in Total Spoons section | Copilot assisted "Debug" to logic with spoonTotal and spoonMax in order to get the total to reflect the maximum on page load.   
 function updateSpoonCount() {
     spoonCount.textContent = spoonTotal;
 
@@ -15,7 +15,7 @@ function updateSpoonCount() {
         recoveryLock = true;
         timerLock = 0;
     }
-
+// Copilot changed query for button to disabled.
     document.querySelectorAll('#subtract-spoons .activity-amount').forEach(button => {button.disabled = Number(button.dataset.amount) > spoonTotal;});
 
     document.querySelectorAll('#add-spoons .activity-amount').forEach(button => {button.disabled = recoveryLock || spoonTotal >= spoonMax;});
@@ -25,7 +25,8 @@ function updateSpoonCount() {
     displaySpoonImages();
 }
 
-// Function to display spoon images
+
+// Function to display spoon images | Generated with assistance from Copilot in order to sync with spoonTotal.
 function displaySpoonImages() {
     const container = document.getElementById('spoon-images');
     container.replaceChildren();
@@ -40,11 +41,13 @@ function displaySpoonImages() {
     }
 }
 
+// Section for Sound Effects  
 const spoonSounds = {
     add: new Audio('sounds/success.mp3'),
     subtract: new Audio('sounds/error.mp3')
 };
 
+//Function to play the sounds | Integrated using Copilot to sync with spoons being added or taken away.
 function playSpoonSound(action) {
     const sound = spoonSounds[action];
     sound.currentTime = 0;
@@ -206,7 +209,7 @@ function displaySpoonData() {
     subtractList.replaceChildren();
     addList.replaceChildren();
 
-    // adds buttons for each activity in the JSON data
+    // adds buttons for each activity in the JSON data | Button functionality assistance from Copilot in order to move original button functions to react to JSON data
     spoonsData.spoons.forEach(activity => {
         const item = document.createElement('li');
         const button = document.createElement('button');
@@ -288,20 +291,18 @@ activityForm.addEventListener('submit', event => {
 
 // Function to switch tabs
 function switchTab(tabId) {
-    document.querySelectorAll('.tracker-tab').forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.tab === tabId);
-    });
+    document.querySelectorAll('.tracker-tab').forEach(tab => {tab.classList.toggle('active', tab.dataset.tab === tabId);});
 
-    document.querySelectorAll('#spoon-data .tab-content').forEach(panel => {panel.classList.toggle('active', panel.id === tabId);
-    });
+    document.querySelectorAll('#spoon-data .tab-content').forEach(panel => {panel.classList.toggle('active', panel.id === tabId);});
 
+    // Copilot debug to remove history from New Activity page
     const historySection = document.getElementById('spoon-history');
     if (historySection) {
         historySection.hidden = tabId === 'add-activity';
     }
 }
 
-// Function to display spoon history
+// Function to display spoon history | Section generated with assistance from Copilot
 function displaySpoonHistory() {
     const historyList = document.getElementById('history-list');
     historyList.replaceChildren();
@@ -319,7 +320,7 @@ function displaySpoonHistory() {
     });
 }
 
-// Event listener for reset history button
+// Event listener for reset history button | Generated and integrated using Copilot in order to include all variables.
 document.getElementById('reset-history').addEventListener('click', () => {
     spoonTotal = spoonMax;
     spoonHistory = [];

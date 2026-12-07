@@ -4,11 +4,12 @@
     The term "spoons" was coined by Christine Miserandino and published in a 2003 paper called "The Spoon Theory" https://lymphoma-action.org.uk/sites/default/files/media/documents/2020-05/Spoon%20theory%20by%20Christine%20Miserandino.pdf -->
 
 
-    <!-- Credits: 
+<!-- Credits: 
       Spoon Image from pngimg.com https://pngimg.com/uploads/spoon/spoon_PNG3046.png
       Sound Effects from pixabay.com
       
-      This code was written referencing the Contacts Mangement App, the Calculator App, Lab 2 (Styles); and with integrated assistance from GitHubt Pilot especially with the CSS styling -->
+      This code was written referencing the Contacts Mangement App, the Calculator App, and Lab 2 (Styles).
+       GenAI using VSC's integrated GitHub Pilot was also used throughout this project for translation, implementation, and debugging in all files.-->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -33,10 +34,9 @@
 
         <p id="spoon-timer">00:00</p>
 
-        <!-- Tracker Tabs -->
+        <!-- Tracker Tabs : Logic borrowed from Contacts Management App, translated and adapted with Copilot-->
         <div class="tracker-tabs">
-            <div class="tracker-tab active" data-tab="subtract-spoons" onclick="switchTab('subtract-spoons')">- Spoons
-            </div>
+            <div class="tracker-tab active" data-tab="subtract-spoons" onclick="switchTab('subtract-spoons')">- Spoons</div>
             <div class="tracker-tab" data-tab="add-spoons" onclick="switchTab('add-spoons')">+ Spoons</div>
             <div class="tracker-tab" data-tab="add-activity" onclick="switchTab('add-activity')">New Activity</div>
         </div>

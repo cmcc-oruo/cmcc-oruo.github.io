@@ -35,7 +35,7 @@ button {
     font-size: 14px;
 }
 
-/* ID selectors */
+/* ID selectors  (Copilot assisted spacing on the activity form buttons) */
 #activity-container {
     display: flex;
     align-items: stretch;
@@ -174,6 +174,8 @@ button {
 #add-spoons .activity-amount {
     color: white;
 }
+
+/* This section was added with the help of Copilot. This helped build other areas with :hover and multiple labels. */
 
 #subtract-spoons .activity-amount {
     background-color: #d9534f;
