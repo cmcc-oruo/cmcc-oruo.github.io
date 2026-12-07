@@ -1,0 +1,115 @@
+<!-- Ceilidh McCallum | "Spoons": Energy Tracker and Calculator  | Fall 2026 CS 111 -->
+
+<!-- This project was inspired by my experience navigating multiple disabilities using the colloquial term "spoons" for energy. 
+    The term "spoons" was coined by Christine Miserandino and published in a 2003 paper called "The Spoon Theory" https://lymphoma-action.org.uk/sites/default/files/media/documents/2020-05/Spoon%20theory%20by%20Christine%20Miserandino.pdf -->
+
+
+    <!-- Credits: 
+      Spoon Image from pngimg.com https://pngimg.com/uploads/spoon/spoon_PNG3046.png
+      Sound Effects from pixabay.com
+      
+      This code was written referencing the Contacts Mangement App, the Calculator App, Lab 2 (Styles); and with integrated assistance from GitHubt Pilot especially with the CSS styling -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spoon Tracker & Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Spoon Tracker & Calculator</h1>
+        <div id="spoon-images" aria-label="Spoons available"></div>
+        <h2>Total Spoons: <span id="spoon-count"></span></h2>
+        <p id="spoon-max-message"></p>
+        <p id="spoon-zero-message"></p>
+
+        <!-- display spoon timer from javascript -->
+
+        <p id="spoon-timer">00:00</p>
+
+        <!-- Tracker Tabs -->
+        <div class="tracker-tabs">
+            <div class="tracker-tab active" data-tab="subtract-spoons" onclick="switchTab('subtract-spoons')">- Spoons
+            </div>
+            <div class="tracker-tab" data-tab="add-spoons" onclick="switchTab('add-spoons')">+ Spoons</div>
+            <div class="tracker-tab" data-tab="add-activity" onclick="switchTab('add-activity')">New Activity</div>
+        </div>
+
+        <div id="activity-list" class="activity-list">
+
+            <!-- Spoon Activities-->
+
+            <div id="activity-container">
+
+                <div id="spoon-data">
+
+                    <!-- Tab content for subtracting spoons -->
+                    <div id="subtract-spoons" class="tab-content active">
+                        <div class="spoon-list">
+                            <h3>Detracts Spoons</h3>
+                            <ol id="subtract-list"></ol>
+                        </div>
+                    </div>
+
+                    <!-- Tab content for adding spoons -->
+                    <div id="add-spoons" class="tab-content">
+                        <div class="spoon-list">
+                            <h3>Restores Spoons</h3>
+                            <ol id="add-list"></ol>
+                        </div>
+                    </div>
+
+                    <!-- Tab content for new activity -->
+                    <div id="add-activity" class="tab-content">
+                        <h2>Add Spoon Activity</h2>
+                        <form id="activity-form">
+                            <div id="activity-fields">
+                                <div class="form-group">
+                                    <label for="activity-name">Activity Name:</label>
+                                    <input type="text" id="activity-name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="activity-type">Activity Type:</label>
+                                    <select id="activity-type" required>
+                                        <option value="subtract">Subtract Spoons</option>
+                                        <option value="add">Add Spoons</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="activity-amount">Spoon Amount:</label>
+                                    <input type="number" id="activity-amount" required min="1" max="10">
+                                </div>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="submit" id="add-activity-btn">Add Activity</button>
+                                <button type="reset" id="clear-form">Clear</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Spoon History -->
+                <div id="spoon-history">
+                    <h3>Spoon History</h3>
+                    <ol id="history-list"></ol>
+                    <button type="button" id="reset-history">Reset</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
