@@ -1,0 +1,36 @@
+
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  description: string;
+}
+
+const { eyebrow, heading, description } = Astro.props;
+---
+
+<section class="page-placeholder container">
+
+  <p class="eyebrow">{eyebrow}</p>
+
+  <h1>{heading}</h1>
+
+  <p class="page-lede">
+    {description}
+  </p>
+
+  <div class="placeholder-note">
+    <span class="eyebrow">UNDER CONSTRUCTION</span>
+
+    <p>
+      This section is being developed. The structure is
+      in place, and content will be added as the portfolio
+      takes shape.
+    </p>
+  </div>
+
+  <a href="/" class="back-link">
+    ← Back to homepage
+  </a>
+
+</section>

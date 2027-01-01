@@ -1,0 +1,39 @@
+
+---
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Resume', href: '/resume/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Photography', href: '/photography/' },
+  { label: 'Journal', href: '/journal/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header container">
+  <a class="brand" href="/" aria-label="Ceilidh home">
+    <span class="brand-name">CEILIDH.</span>
+    <span class="brand-description">PERSONAL PORTFOLIO</span>
+  </a>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    {
+      navItems.map((item) => {
+        const active =
+          currentPath === item.href ||
+          (item.href !== '/' && currentPath.startsWith(item.href));
+
+        return (
+          <a
+            href={item.href}
+            class={active ? 'nav-link is-active' : 'nav-link'}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })
+    }
+  </nav>
+</header>

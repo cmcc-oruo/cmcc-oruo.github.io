@@ -1,16 +1,184 @@
+
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Your Name — Personal Portfolio"
+  description="A personal archive of projects, photography, and ideas in progress."
+>
+
+  <!-- HERO SECTION -->
+  <section class="hero container">
+
+    <div class="hero-copy">
+      <p class="eyebrow">
+        PORTFOLIO / PHOTOGRAPHY / JOURNAL
+      </p>
+
+      <h1>
+        Work, images & <em>ideas</em> in progress.
+      </h1>
+
+      <p class="hero-lede">
+        I'm Ceilidh. This is a space to collect selected
+        projects, photographs, and longer notes about the
+        process behind the work.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/projects/" class="button button-primary">
+          Explore projects
+        </a>
+
+        <a href="/photography/" class="button button-secondary">
+          Browse photography
+        </a>
+      </div>
+    </div>
+
+    <!-- Decorative visual - we'll eventually replace
+         or complement this with your own photography. -->
+    <div class="archive-card" aria-label="Abstract portfolio artwork">
+
+      <div class="archive-card-label">
+        <span>VISUAL INDEX</span>
+        <span>001 — 005</span>
+      </div>
+
+      <div class="archive-art" aria-hidden="true">
+        <div class="art-disc"></div>
+        <div class="art-block"></div>
+      </div>
+
+      <div class="archive-card-caption">
+        <span>AN ONGOING RECORD</span>
+        <span>EST. IN PROGRESS</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN SITE SECTIONS -->
+  <section class="section container" id="explore">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">EXPLORE THE ARCHIVE</p>
+        <h2>A few ways in.</h2>
+      </div>
+
+      <p class="section-intro">
+        A collection of work, visual experiments, and
+        ongoing projects. Each section offers a different
+        look at what I'm working on.
+      </p>
+    </div>
+
+
+    <div class="feature-grid">
+
+      <!-- PROJECTS -->
+      <a href="/projects/" class="feature-card">
+
+        <div class="feature-visual visual-projects">
+          <span class="card-index">01 / PROJECTS</span>
+          <span class="visual-word">MAKE<br />THINGS.</span>
+        </div>
+
+        <div class="card-body">
+          <h3>Projects</h3>
+
+          <p>
+            A collection of selected work, collaborations,
+            experiments, and completed projects.
+          </p>
+
+          <span class="card-link">Explore projects →</span>
+        </div>
+
+      </a>
+
+
+      <!-- PHOTOGRAPHY -->
+      <a href="/photography/" class="feature-card">
+
+        <div class="feature-visual visual-photography">
+          <span class="card-index">02 / PHOTOGRAPHY</span>
+          <span class="visual-word">OBSERVE<br />THE WORLD.</span>
+        </div>
+
+        <div class="card-body">
+          <h3>Photography</h3>
+
+          <p>
+            A visual archive of images, places, people,
+            and moments worth remembering.
+          </p>
+
+          <span class="card-link">View photographs →</span>
+        </div>
+
+      </a>
+
+
+      <!-- JOURNAL -->
+      <a href="/journal/" class="feature-card">
+
+        <div class="feature-visual visual-journal">
+          <span class="card-index">03 / JOURNAL</span>
+          <span class="visual-word">THINK.<br />MAKE.<br />REFLECT.</span>
+        </div>
+
+        <div class="card-body">
+          <h3>Journal</h3>
+
+          <p>
+            Longer writing about ideas, works in progress,
+            creative processes, and lessons learned.
+          </p>
+
+          <span class="card-link">Read the journal →</span>
+        </div>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT SECTION -->
+  <section class="about-strip container">
+
+    <div>
+      <p class="eyebrow">A LITTLE ABOUT ME</p>
+      <h2>A place for the work and the thinking behind it.</h2>
+    </div>
+
+    <div>
+      <p>
+        This website is intended to be more than a traditional
+        portfolio. It's a living archive of completed work,
+        creative exploration, photography, and ideas still
+        taking shape.
+      </p>
+
+      <p>
+        More about me, my background, and my approach to
+        making things can be found in the sections above.
+      </p>
+
+      <a href="/resume/" class="back-link">
+        A little more about me →
+      </a>
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+
+
